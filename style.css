@@ -1,0 +1,453 @@
+/* =================================================================
+   1. VARIABLES CSS (:root)
+   =================================================================
+   Las variables nos ayudan a definir colores una sola vez y usarlos
+   en todo el sitio.
+*/
+:root {
+    --primary-color: #2c3e50;
+    /* Azul oscuro elegante para textos importantes */
+    --accent-color: #0d6efd;
+    /* Azul brillante (Bootstrap primary) para detalles */
+    --bg-light: #f8f9fa;
+    /* Gris muy clarito para fondos */
+    --text-dark: #333;
+    /* Casi negro para texto normal */
+    --text-light: #666;
+    /* Gris para texto secundario */
+    --sidebar-bg: #f0f2f5;
+    /* Fondo de la barra lateral */
+    --border-color: #e9ecef;
+    /* Color de las líneas divisorias */
+}
+
+/* =================================================================
+   2. ESTILOS BASE (BODY)
+   =================================================================
+*/
+body {
+    font-family: 'Inter', sans-serif;
+    /* Fuente principal para lectura */
+    color: var(--text-dark);
+    /* Usamos la variable definida arriba */
+    background-color: #e9ecef;
+    /* Fondo detrás de la "hoja" de papel */
+    padding-top: 60px;
+    /* Espacio para que el menú fijo no tape nada */
+}
+
+/* TIPOGRAFÍA: Para títulos usamos una fuente distinta ('Outfit') */
+h1,
+h2,
+h3,
+h4,
+.font-outfit {
+    font-family: 'Outfit', sans-serif;
+}
+
+/* =================================================================
+   3. CONTENEDOR TIPO HOJA A4
+   =================================================================
+   Aquí creamos el efecto de "hoja de papel" sobre el escritorio.
+*/
+.cv-container {
+    max-width: 210mm;
+    /* Ancho exacto de una hoja A4 */
+    min-height: 297mm;
+    /* Alto mínimo de una hoja A4 */
+    background: white;
+    margin: 30px auto;
+    /* Centrado horizontalmente */
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    /* Efecto de sombra 3D */
+    padding: 0;
+    overflow: hidden;
+    /* Evita que cosas se salgan de la hoja */
+}
+
+/* =================================================================
+   4. BARRA LATERAL (SIDEBAR)
+   =================================================================
+*/
+.sidebar {
+    background-color: var(--sidebar-bg);
+    /* Fondo gris suave */
+    padding: 40px 30px;
+    /* Relleno interno para que el texto no toque bordes */
+    border-right: 1px solid var(--border-color);
+    /* Línea divisoria vertical */
+}
+
+/* El círculo de la foto */
+.photo-placeholder {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    /* Esto hace que el cuadrado sea un círculo perfecto */
+    margin: 0 auto;
+    /* Centrado automático */
+    overflow: hidden;
+    /* Si la foto es grande, corta lo que sobra */
+    border: 4px solid white;
+    /* Marco blanco alrededor */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    /* Sombra suave abajo */
+    background-color: #ddd;
+    /* Color de fondo si no hay foto */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Títulos bonitos de la barra lateral (Contacto, Skills, etc) */
+.sidebar-title {
+    font-family: 'Outfit', sans-serif;
+    text-transform: uppercase;
+    /* Todo en MAYÚSCULAS */
+    letter-spacing: 1px;
+    /* Espacio entre letras para elegancia */
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--accent-color);
+    /* Línea azul debajo */
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+/* Estilos para los items de contacto (icono + texto) */
+.contact-item {
+    display: flex;
+    /* Pone el icono al lado del texto */
+    align-items: center;
+    /* Los alinea verticalmente al centro */
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+}
+
+.contact-item i {
+    width: 25px;
+    /* Ancho fijo para que los textos queden alineados */
+    color: var(--accent-color);
+    text-align: center;
+    margin-right: 10px;
+}
+
+.contact-item a {
+    color: inherit;
+    /* Hereda el color del padre, no usa el azul por defecto */
+    text-decoration: none;
+    /* Quita el subrayado */
+    transition: color 0.2s;
+    /* Animación suave al pasar el mouse */
+}
+
+.contact-item a:hover {
+    color: var(--accent-color);
+    /* Cambia a azul al pasar el mouse */
+}
+
+/* =================================================================
+   5. CONTENIDO PRINCIPAL
+   =================================================================
+*/
+.main-content {
+    background-color: white;
+}
+
+.section-title {
+    font-family: 'Outfit', sans-serif;
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+/* La línea de tiempo de la experiencia */
+.experience-item {
+    position: relative;
+    padding-left: 20px;
+    border-left: 2px solid #f0f0f0;
+    /* La línea vertical gris */
+}
+
+/* La bolita azul en la línea de tiempo (Pseudoelemento) */
+.experience-item::before {
+    content: '';
+    position: absolute;
+    left: -6px;
+    /* Ajuste milimétrico para centrar en la línea */
+    top: 5px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    /* Círculo */
+    background-color: var(--accent-color);
+}
+
+.experience-item:last-child {
+    border-left: 2px solid transparent;
+}
+
+/* =================================================================
+   6. ANIMACIONES Y EFECTOS
+   =================================================================
+*/
+
+/* Clase base para animar la entrada (Fade In) */
+.fade-in-section {
+    opacity: 0;
+    /* Invisible al principio */
+    transform: translateY(20px);
+    /* Ligeramente desplazado hacia abajo */
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    /* Suaviza el cambio */
+    will-change: opacity, visibility;
+    /* Avisa al navegador para optimizar */
+}
+
+/* Estado final de la animación (cuando JS agrega esta clase) */
+.fade-in-section.is-visible {
+    opacity: 1;
+    /* Totalmente visible */
+    transform: none;
+    /* Vuelve a su posición original */
+}
+
+/* Efecto de click en las tarjetas de experiencia */
+.click-effect {
+    transition: background-color 0.3s;
+    /* El cambio de color dura 0.3 segundos */
+    border-radius: 8px;
+    /* Bordes redondeados */
+    padding: 10px;
+    /* Espacio interno un poco más aireado */
+}
+
+/* Cuando se hace click (JS agrega esta clase) */
+.click-effect.clicked {
+    background-color: rgba(13, 110, 253, 0.05);
+    /* Un tinte azul muy suave */
+}
+
+
+/* ==========================================================================
+   MODO OSCURO (DARK MODE) 
+   ========================================================================== 
+   Cuando el usuario activa el modo oscuro, el navegador agrega la clase "dark-mode" 
+   al elemento <body>. Aquí definimos reglas que dicen: 
+   "Si el body tiene la clase dark-mode, entonces cambia estos colores".
+*/
+
+body.dark-mode {
+    background-color: #121212;
+    /* Fondo casi negro */
+    color: #e0e0e0;
+    /* Texto blanco suave */
+}
+
+/* 1. CONTENEDOR PRINCIPAL */
+body.dark-mode .cv-container {
+    background-color: #1e1e1e;
+    /* Gris oscuro */
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    /* Sombra más fuerte */
+}
+
+/* 2. BARRA LATERAL (SIDEBAR) */
+body.dark-mode .sidebar {
+    background-color: #252525;
+    /* Gris intermedio */
+    border-right-color: #333;
+}
+
+/* 3. CONTENIDO PRINCIPAL */
+body.dark-mode .main-content {
+    background-color: #1e1e1e;
+}
+
+/* ==========================================================================
+   CORRECCION DE COLORES DE TEXTO (CONTRASTE)
+   ========================================================================== 
+   Bootstrap usa clases como .text-dark (negro). En modo oscuro, ¡hay que invertirlas!
+*/
+
+body.dark-mode .text-dark {
+    color: #f0f0f0 !important;
+    /* Ahora es blanco */
+}
+
+body.dark-mode .text-muted {
+    color: #b0b0b0 !important;
+    /* Gris claro legible */
+}
+
+body.dark-mode .text-secondary {
+    color: #adb5bd !important;
+}
+
+body.dark-mode .text-primary {
+    color: #6ea8fe !important;
+    /* Azul brillante */
+}
+
+body.dark-mode .bg-light {
+    background-color: #2d2d2d !important;
+    /* Fondo gris oscuro */
+    color: #fff !important;
+    /* Texto blanco */
+}
+
+body.dark-mode .border {
+    border-color: #444 !important;
+}
+
+/* ==========================================================================
+   4. CORRECCIÓN DE ELEMENTOS ESPECÍFICOS
+   ========================================================================== 
+   Algunos elementos necesitan reglas especiales para verse bien en oscuro.
+*/
+
+/* NAVEGACIÓN (Navbar) */
+body.dark-mode .navbar-light {
+    background-color: #252525 !important;
+}
+
+body.dark-mode .navbar-light .navbar-brand {
+    color: #f0f0f0 !important;
+}
+
+body.dark-mode .navbar-light .nav-link {
+    color: #e0e0e0 !important;
+}
+
+/* ETIQUETAS (BADGES) */
+/* El problema original: Fondo blanco sobre fondo oscuro = feo. */
+/* Solución: Fondo gris oscuro, texto blanco y borde azul. */
+body.dark-mode .badge.bg-white {
+    background-color: #2d2d2d !important;
+    color: #fff !important;
+    border-color: #6ea8fe !important;
+}
+
+/* TARJETAS (CARDS) */
+body.dark-mode .card {
+    background-color: #2d2d2d !important;
+    color: #fff;
+}
+
+/* FORMULARIOS (INPUTS) */
+/* Cajas de texto donde el usuario escribe */
+body.dark-mode .form-control {
+    background-color: #333;
+    /* Fondo oscuro */
+    border-color: #555;
+    /* Borde gris */
+    color: white;
+    /* Letra blanca */
+}
+
+/* El texto de "ayuda" (placeholder) dentro del input */
+body.dark-mode .form-control::placeholder {
+    color: #aaa;
+}
+
+/* Cuando el usuario hace click para escribir (FOCUS) */
+body.dark-mode .form-control:focus {
+    background-color: #444;
+    /* Se aclara un poco */
+    border-color: #6ea8fe;
+    /* Borde azul brillante */
+    color: white;
+}
+
+/** RESPONSIVE (CELULARES Y TABLETS) **/
+/* Cuando la pantalla es menor a 992px (Tablets y Celulares) */
+@media (max-width: 991.98px) {
+
+    /* Quitamos el ancho fijo del A4 para que ocupe todo el ancho del celular */
+    .cv-container {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        box-shadow: none;
+        /* Quitamos la sombra */
+    }
+
+    /* La barra lateral deja de ser lateral y se pone arriba */
+    .sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        /* Separador abajo */
+        padding-bottom: 20px;
+    }
+
+    /* Ajustamos el padding del body porque el navbar es más chico */
+    body {
+        padding-top: 56px;
+    }
+}
+
+/** ESTILOS DE IMPRESIÓN (PDF) **/
+/* Esto solo se activa cuando haces Ctrl + P o imprimes */
+@media print {
+
+    /* Configuramos la hoja como A4 sin márgenes extra */
+    @page {
+        margin: 0;
+        size: A4;
+    }
+
+    body {
+        padding: 0;
+        background-color: white;
+        /* Forzamos al navegador a imprimir los colores de fondo EXACTOS */
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    /* Ocultamos elementos que no sirven en papel (Botones, Menú) */
+    .no-print {
+        display: none !important;
+    }
+
+    /* Restauramos el tamaño A4 fijo */
+    .cv-container {
+        width: 100% !important;
+        max-width: 210mm !important;
+        box-shadow: none;
+        margin: 0;
+        min-height: auto;
+    }
+
+    /* Forzamos el color del Sidebar en impresión */
+    .sidebar {
+        background-color: #f0f2f5 !important;
+        height: 100%;
+    }
+
+    /* Quitamos el subrayado azul feo de los enlaces */
+    a {
+        text-decoration: none !important;
+        color: black !important;
+    }
+
+    .badge {
+        border: 1px solid #ddd !important;
+    }
+
+    /* Aseguramos que el azul oscuro se vea bien en tinta */
+    .text-primary {
+        color: #2c3e50 !important;
+    }
+
+    /* TRUCO: A veces Bootstrap se rompe al imprimir columnas.
+       Aquí forzamos el layout de 2 columnas usando "float". */
+    .col-lg-4 {
+        width: 33.33333333%;
+        float: left;
+    }
+
+    .col-lg-8 {
+        width: 66.66666667%;
+        float: left;
+    }
+}

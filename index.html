@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- Viewport es CRÍTICO para móviles. Asegura que el sitio se escale bien en pantallas pequeñas -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curriculum Vitae - Felipe Droguett</title>
+    <!-- Descripción para SEO (aparece en Google) -->
+    <meta name="description" content="CV Interactivo de Felipe Droguett - Desarrollador Web Full Stack">
+
+    <!-- Bootstrap 5 CSS: Framework que nos da estilos prehechos (columnas, botones, navbar) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts: Tipografías profesionales (Inter para texto, Outfit para títulos) -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- FontAwesome: Librería de iconos (el sobre, el teléfono, logo de LinkedIn, etc) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- linkeando CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR (BARRA DE NAVEGACIÓN) -->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-light bg-light shadow-sm no-print">
+        <div class="container">
+            <!-- Brand/Logo -->
+            <a class="navbar-brand font-outfit fw-bold text-primary" href="#">F.D</a>
+
+            <!-- Botón Hamburguesa: Solo aparece en celular para abrir el menú -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Menú Colapsable -->
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav align-items-center">
+                    <!-- Enlaces de navegación con Scroll suave -->
+                    <li class="nav-item"><a class="nav-link" href="#pro-summary">Perfil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#experience">Experiencia</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#education">Educación</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contacto</a></li>
+
+                    <!-- Botón de Modo Oscuro (Luna/Sol) -->
+                    <li class="nav-item ms-lg-3">
+                        <button id="theme-toggle" class="btn btn-outline-primary rounded-circle" title="Cambiar Tema">
+                            <i class="fa-solid fa-moon"></i>
+                        </button>
+                    </li>
+
+                    <!-- Botón para Imprimir PDF (Ejecuta window.print() de JS) -->
+                    <li class="nav-item ms-2">
+                        <a href="javascript:window.print()" class="btn btn-primary btn-sm rounded-pill px-3">
+                            <i class="fa-solid fa-download me-2"></i>PDF
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <!-- .container: Centra el contenido y le da un ancho máximo -->
+    <!-- .cv-container: Nuestra clase personalizada para darle forma de hoja A4 -->
+    <div class="container cv-container">
+        <!-- .row: Crea una fila flexbox de Bootstrap -->
+        <!-- .h-100: Asegura que ocupe el 100% de la altura disponible -->
+        <div class="row h-100">
+
+            <!-- col-lg-4: En pantallas Grandes (lg) ocupa 4 de 12 espacios (33%) -->
+            <!-- sidebar: Nuestra clase para el fondo gris -->
+            <aside class="col-lg-4 sidebar h-100">
+
+                <!-- FOTO DE PERFIL -->
+                <div class="text-center mb-4">
+                    <div class="photo-placeholder mx-auto mb-3">
+                        <!-- onerror: Es un truco. Si la imagen no carga, muestra el texto 'Foto' -->
+                        <img src="assets/profile.jpg" alt="Felipe Droguett" class="img-fluid rounded-circle"
+                            onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'text-muted\'>Foto</span>'">
+                    </div>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="contact-info mb-5 fade-in-section">
+                    <h5 class="sidebar-title">Contacto</h5>
+                    <div class="contact-item">
+                        <i class="fa-solid fa-envelope"></i>
+                        <a href="mailto:Felipedroguett18@gmail.com">Felipedroguett18@gmail.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fa-solid fa-phone"></i>
+                        <a href="tel:+56976214891">+56 9 7621 4891</a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fa-brands fa-linkedin"></i>
+                        <a href="https://linkedin.com/in/fdroguetto" target="_blank">/in/fdroguetto</a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fa-brands fa-github"></i>
+                        <a href="https://github.com/Spectre-x46" target="_blank">/Spectre-x46</a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>San Bernardo, Santiago, Chile</span>
+                    </div>
+                </div>
+
+                <!-- SECCIÓN DE SKILLS (HABILIDADES) -->
+                <div class="skills-section mb-5 fade-in-section" id="skills">
+                    <h5 class="sidebar-title">Skills Técnicos</h5>
+
+                    <!-- Grupo 1: Front-End -->
+                    <div class="mb-3">
+                        <h6 class="fw-bold text-primary mb-2">Front-End</h6>
+                        <div class="d-flex flex-wrap gap-2">
+                            <!-- Badges: Etiquetas pequeñas. bg-white text-dark da el estilo visual -->
+                            <!-- IMPORTANTE: El CSS se encarga de cambiar estos colores en modo oscuro -->
+                            <span class="badge bg-white text-dark border">HTML5 / CSS3</span>
+                            <span class="badge bg-white text-dark border">JavaScript / ES6+</span>
+                            <span class="badge bg-white text-dark border">Bootstrap 5</span>
+                            <span class="badge bg-white text-dark border">Responsive Design</span>
+                        </div>
+                    </div>
+
+                    <!-- Grupo 2: Sistemas (Backend y Operativo) -->
+                    <div class="mb-3">
+                        <h6 class="fw-bold text-primary mb-2">Sistemas</h6>
+                        <div class="d-flex flex-wrap gap-2">
+                            <!-- Las badges ayudan a listar habilidades de forma compacta -->
+                            <span class="badge bg-white text-dark border">Linux (Debian)</span>
+                            <span class="badge bg-white text-dark border">Bash Scripting</span>
+                            <span class="badge bg-white text-dark border">System Hardening</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h6 class="fw-bold text-primary mb-2">Herramientas</h6>
+                        <div class="d-flex flex-wrap gap-2">
+                            <span class="badge bg-white text-dark border">Git / GitHub</span>
+                            <span class="badge bg-white text-dark border">WordPress / Elementor</span>
+                            <span class="badge bg-white text-dark border">Meta Ads Manager</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECCIÓN DE EDUCACIÓN -->
+                <div class="education-section mb-5 fade-in-section" id="education">
+                    <h5 class="sidebar-title">Educación</h5>
+
+                    <!-- Item de Educación 1 -->
+                    <div class="mb-3">
+                        <div class="fw-bold">Full Stack Python </div>
+                        <div class="text-primary small">Desafío Latam</div>
+                        <span class="badge bg-light text-dark border">En curso (2025-2026)</span>
+                    </div>
+
+                    <!-- Item de Educación 2 -->
+                    <div class="mb-3">
+                        <div class="fw-bold">Técnico en Administración de Empresas Mencion Marketing</div>
+                        <div class="text-primary small">Duoc UC</div>
+                        <span class="badge bg-light text-dark border">2018 - 2020</span>
+                    </div>
+                </div>
+
+                <!-- SECCIÓN DE CERTIFICACIONES -->
+                <div class="certifications-section fade-in-section">
+                    <h5 class="sidebar-title">Certificaciones</h5>
+                    <!-- list-unstyled: Quita los puntos negros de la lista -->
+                    <!-- small: Hace la letra un poco más chica -->
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><strong>Introducción a Linux</strong> - Hack4u (2024)</li>
+                        <li class="mb-2"><strong>Personalización a Linux</strong> - Hack4u (2024)</li>
+                        <li class="mb-2"><strong>Mini Curso Anuncios Ganadores</strong> - Haciendola.com (2024)</li>
+                        <li class="mb-2"><strong>Digitalización de Negocio</strong> - Google (2022)</li>
+                        <li class="mb-2"><strong>Community Manager Estratégico</strong> - Academia Metrics (2021)</li>
+                        <li class="mb-2"><strong>Instagram Big-Bang</strong> - Academia Metrics (2020)</li>
+                        <li class="mb-2"><strong>Anuncios Ganadores</strong> - Academia Metrics (2020)</li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- COLUMNA DERECHA (CONTENIDO PRINCIPAL) -->
+            <!-- col-lg-8: Ocupa el espacio restante (8 de 12 espacios, 66%) -->
+            <!-- p-4 p-md-5: Padding (relleno) interno para que el texto no toque los bordes -->
+            <main class="col-lg-8 main-content p-4 p-md-5">
+
+                <!-- ENCABEZADO PRINCIPAL (Perfil) -->
+                <header class="mb-5 fade-in-section" id="pro-summary">
+                    <!-- display-4: Texto muy grande tipo título -->
+                    <h1 class="display-4 fw-bold text-primary text-uppercase mb-2">Felipe Droguett</h1>
+                    <h2 class="h4 text-secondary mb-4">Front-End Developer Especializado en Full Stack Python</h2>
+                    <p class="lead fs-6 text-muted text-justify">
+                        Ex-Founder y Emprendedor enfocado en <strong>Rentabilidad y Seguridad</strong>. Combino 10 años
+                        de
+                        experiencia en operaciones, gestión comercial y marketing con el desarrollo de software moderno.
+                        He escalado negocios hasta $15M/mes mediante digitalización y gestión eficiente.
+                        Busco mi primera oportunidad en el <strong>Area de TI</strong>.
+                    </p>
+                </header>
+
+                <!-- Línea separadora visual -->
+                <hr class="mb-5 border-secondary opacity-25">
+
+                <!-- SECCIÓN DE EXPERIENCIA -->
+                <section id="experience" class="fade-in-section">
+                    <h3 class="section-title mb-4"><i class="fa-solid fa-briefcase me-2"></i>Experiencia Profesional
+                    </h3>
+
+                    <!-- Item 1: Experiencia -->
+                    <div class="experience-item mb-4 click-effect">
+                        <!-- Cabecera del trabajo: Título a la izquierda, Fecha a la derecha -->
+                        <!-- d-flex: Activa Flexbox -->
+                        <!-- justify-content-between: Separa los elementos a los extremos -->
+                        <!-- align-items-baseline: Alinea el texto por la línea base (para que se vea prolijo) -->
+                        <!-- flex-wrap: Permite que si no hay espacio (celular), la fecha baje -->
+                        <div class="d-flex justify-content-between align-items-baseline flex-wrap mb-2">
+                            <div>
+                                <h4 class="h5 fw-bold mb-0">Co-Fundador & Jefe de Operaciones</h4>
+                                <span class="text-primary fw-medium">@ Phantom Customs</span>
+                            </div>
+                            <!-- mt-2 mt-md-0: Margen arriba en celular, pero 0 margen en pantallas medianas (md) o más -->
+                            <span class="badge bg-light text-dark border mt-2 mt-md-0">Mayo 2025 - Nov 2025</span>
+                        </div>
+
+                        <!-- Descripción del trabajo -->
+                        <ul class="text-muted small">
+                            <li>Lideré la operación completa y la <strong>estrategia comercial multicanal</strong> (Meta
+                                Ads + Shopify).</li>
+                            <li>Automatización de contenido multimedia para posicionamiento de marca.</li>
+                            <li><strong>Gestión de proyectos:</strong> Control de flujo de caja y pivotaje estratégico
+                                para mitigar pérdidas operativas.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="experience-item mb-4 click-effect">
+                        <div class="d-flex justify-content-between align-items-baseline flex-wrap mb-2">
+                            <div>
+                                <h4 class="h5 fw-bold mb-0">Co-Fundador & Lead de E-commerce</h4>
+                                <span class="text-primary fw-medium">@ Tokyo Tunning</span>
+                            </div>
+                            <span class="badge bg-light text-dark border mt-2 mt-md-0">Marzo 2023 - Abril 2025</span>
+                        </div>
+                        <div class="text-muted small">
+                            <p class="mb-2">Diseñé y ejecuté la transición de un modelo de venta física a digital
+                                escalable.</p>
+                            <ul>
+                                <li><strong>Full Stack E-commerce:</strong> Implementación y gestión de WordPress +
+                                    WooCommerce.</li>
+                                <li><strong>Resultados:</strong> Escalamiento de ventas de <strong>$500k a $15M
+                                        mensuales</strong> en 18 meses.</li>
+                                <li>Digitalización de inventario y lógistica (+2,900% crecimiento).</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="experience-item mb-4 click-effect">
+                        <div class="d-flex justify-content-between align-items-baseline flex-wrap mb-2">
+                            <div>
+                                <h4 class="h5 fw-bold mb-0">Consultor de Estrategia Digital</h4>
+                                <span class="text-primary fw-medium">@ Freelance</span>
+                            </div>
+                            <span class="badge bg-light text-dark border mt-2 mt-md-0">Sep 2021 - Mar 2023</span>
+                        </div>
+                        <ul class="text-muted small">
+                            <li>Desarrollo de <strong>Landing Pages</strong> de alta conversión en WordPress/Elementor.
+                            </li>
+                            <li>Producción Multimedia: Ejecuté la creación de contenido
+                                audiovisual y diseño gráfico profesional
+                                (DaVinci Resolve, Photoshop) para mejorar el engagement de
+                                marcas en el sector retail y servicios..</li>
+                            <li>Investigación de Mercado:El análisis constante de métricas y
+                                nichos durante estos años permitió
+                                identificar la oportunidad de mercado en negocios posteriores.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Item 4 -->
+                    <div class="experience-item mb-4 click-effect">
+                        <div class="d-flex justify-content-between align-items-baseline flex-wrap mb-2">
+                            <div>
+                                <h4 class="h5 fw-bold mb-0">Director de Operaciones & Fundador</h4>
+                                <span class="text-primary fw-medium">@ MOANA KAI</span>
+                            </div>
+                            <span class="badge bg-light text-dark border mt-2 mt-md-0">Jul 2019 - Mayo 2021</span>
+                        </div>
+                        <div class="text-muted small">
+                            <p class="mb-2">Gestión de modelo de negocio completo, producción y logística.</p>
+                            <ul>
+                                <li><strong>Tracción Digital:</strong> Captación 100% digital vía Meta Ads.</li>
+                                <li><strong>Gestión Integral:</strong> Cadena de suministro y distribución.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Item 5 -->
+                    <div class="experience-item mb-4 click-effect">
+                        <div class="d-flex justify-content-between align-items-baseline flex-wrap mb-2">
+                            <div>
+                                <h4 class="h5 fw-bold mb-0">Fundamentos de Liderazgo (Retail)</h4>
+                                <span class="text-primary fw-medium">@ Falabella / La Polar</span>
+                            </div>
+                            <span class="badge bg-light text-dark border mt-2 mt-md-0">2014 - 2018</span>
+                        </div>
+                        <ul class="text-muted small">
+                            <li><strong>La Polar:</strong> Jefe de Tienda (Part-Time), +100 personas a cargo en peak.
+                            </li>
+                            <li><strong>Falabella:</strong> Encargado de Zona, cumplimiento de metas (+15%).</li>
+                            <li><strong>Skills Transversales:</strong> Resolución de conflictos, Orientación a KPIs,
+                                Adaptabilidad.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <hr class="mb-5 border-secondary opacity-25 no-print">
+
+                <!-- SECCIÓN DE CONTACTO (Solo visible en pantalla) -->
+                <!-- .no-print: Clase nuestra para ocultarlo al imprimir (definida en style.css) -->
+                <section id="contact" class="no-print fade-in-section">
+                    <h3 class="section-title mb-4"><i class="fa-solid fa-paper-plane me-2"></i>Contáctame</h3>
+
+                    <!-- Tarjeta (Card) de Bootstrap para enmarcar el formulario -->
+                    <div class="card shadow-sm border-0 bg-light">
+                        <div class="card-body p-4">
+
+                            <!-- EL FORMULARIO -->
+                            <!-- id="contactForm": Usado por JS para escuchar el evento "submit" -->
+                            <form id="contactForm">
+
+                                <!-- Campo: Nombre -->
+                                <div class="mb-3">
+                                    <label for="name" class="form-label">Nombre</label>
+                                    <!-- form-control: Clase mágica de Bootstrap para inputs atractivos -->
+                                    <!-- required: Navegador no deja enviar si está vacío -->
+                                    <input type="text" class="form-control" id="name" placeholder="Tu nombre" required>
+                                    <!-- Feedback de error de Bootstrap -->
+                                    <div class="invalid-feedback">Por favor ingresa tu nombre.</div>
+                                </div>
+
+                                <!-- Campo: Email -->
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="email" placeholder="nombre@ejemplo.com"
+                                        required>
+                                    <div class="invalid-feedback">Por favor ingresa un email válido.</div>
+                                </div>
+
+                                <!-- Campo: Mensaje -->
+                                <div class="mb-3">
+                                    <label for="message" class="form-label">Mensaje</label>
+                                    <textarea class="form-control" id="message" rows="3"
+                                        placeholder="¿En qué puedo ayudarte?" required></textarea>
+                                    <div class="invalid-feedback">El mensaje no puede estar vacío.</div>
+                                </div>
+
+                                <!-- Botón de Envío -->
+                                <button type="submit" class="btn btn-primary w-100">
+                                    <i class="fa-solid fa-paper-plane me-2"></i>Enviar Mensaje
+                                </button>
+                            </form>
+
+                            <!-- Mensaje de Éxito (Oculto por defecto con class="d-none") -->
+                            <!-- JS le quita el d-none cuando se envía correctamente -->
+                            <div id="formSuccess" class="alert alert-success mt-3 d-none">
+                                ¡Mensaje enviado con éxito! Nos pondremos en contacto pronto.
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+
+</html>
